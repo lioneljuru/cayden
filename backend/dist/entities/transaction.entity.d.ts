@@ -1,0 +1,30 @@
+import { User } from './user.entity';
+import { Medicine } from './medicine.entity';
+import { TransactionType } from '../enums/transaction-type.enum';
+import { TransactionStatus } from '../enums/transaction-status.enum';
+export declare class Transaction {
+    id: string;
+    userId: string;
+    medicineId: string;
+    type: TransactionType;
+    status: TransactionStatus;
+    quantity: number;
+    unitPrice: number;
+    totalPrice: number;
+    notes: string;
+    metadata: Record<string, any>;
+    requestedByUserId: string;
+    fulfilledByUserId: string;
+    requestedAt: Date;
+    fulfilledAt: Date;
+    expectedDeliveryAt: Date;
+    deliveredAt: Date;
+    supplierTransactionId: string;
+    supplierData: Record<string, any>;
+    createdAt: Date;
+    updatedAt: Date;
+    user: User;
+    medicine: Medicine;
+    requestedBy: User;
+    fulfilledBy: User;
+}

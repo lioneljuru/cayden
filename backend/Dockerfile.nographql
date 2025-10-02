@@ -1,0 +1,35 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install only production dependencies
+RUN npm ci --only=production
+
+# Remove GraphQL packages completely
+RUN npm uninstall --no-save @nestjs/graphql @nestjs/apollo graphql apollo-server-express @apollo/server
+RUN rm -rf ./node_modules/@nestjs/graphql \
+    ./node_modules/@nestjs/apollo \
+    ./node_modules/graphql \
+    ./node_modules/apollo-server-express \
+    ./node_modules/@apollo
+
+# Copy source code (excluding GraphQL files)
+COPY . .
+RUN rm -rf ./src/graphql ./dist/graphql
+
+# Patch app.module.ts to remove GraphQL
+RUN sed -i '/GraphQLModule/d' ./src/app.module.ts
+RUN sed -i '/ApolloDriver/d' ./src/app.module.ts
+RUN sed -i '/graphql/d' ./src/app.module.ts
+
+# Build the application
+RUN npm run build
+
+# Expose port
+EXPOSE 3001
+
+# Start the application
+CMD ["npm", "run", "start:prod"]

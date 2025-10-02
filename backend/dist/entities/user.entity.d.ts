@@ -1,0 +1,31 @@
+import { UserRole } from '../enums/user-role.enum';
+import { Inventory } from './inventory.entity';
+import { Transaction } from './transaction.entity';
+export declare class User {
+    id: string;
+    email: string;
+    password: string;
+    firstName: string;
+    lastName: string;
+    role: UserRole;
+    phoneNumber: string;
+    address: string;
+    city: string;
+    state: string;
+    zipCode: string;
+    country: string;
+    latitude: number;
+    longitude: number;
+    isActive: boolean;
+    lastLoginAt: Date;
+    createdAt: Date;
+    updatedAt: Date;
+    inventories: Inventory[];
+    transactions: Transaction[];
+    licenseNumber: string;
+    businessName: string;
+    businessType: string;
+    supplierApiUrl: string;
+    supplierApiKey: string;
+    supplierConfig: Record<string, any>;
+}
