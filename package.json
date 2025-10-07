@@ -1,0 +1,37 @@
+{
+  "name": "medical-supply-tracker",
+  "version": "1.0.0",
+  "description": "Fullstack medical supply tracking and optimization system",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:ai\"",
+    "dev:backend": "cd backend && npm run start:dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:ai": "cd ai-service && python -m uvicorn main:app --reload --port 8001",
+    "build": "npm run build:backend && npm run build:frontend && npm run build:ai",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "build:ai": "cd ai-service && pip install -r requirements.txt",
+    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\" \"npm run start:ai\"",
+    "start:backend": "cd backend && npm run start:prod",
+    "start:frontend": "cd frontend && npm run start",
+    "start:ai": "cd ai-service && python -m uvicorn main:app --host 0.0.0.0 --port 8001",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down"
+  },
+  "keywords": [
+    "medical",
+    "supply-chain",
+    "inventory",
+    "ai",
+    "pharmacy",
+    "hospital"
+  ],
+  "author": "Medical Supply Tracker Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
+
